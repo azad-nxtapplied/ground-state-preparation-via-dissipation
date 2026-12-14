@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="222" viewBox="0 0 720 222" role="img" aria-label="One Trotter step: system goes through V jointly with an ancilla in state 0, the ancilla is discarded, then the system goes through U."><rect width="720" height="222" fill="#ffffff"/>
+<g font-family="Inter,system-ui,sans-serif" font-size="15" fill="#121212">
+<text x="10" y="64">ancilla</text><text x="10" y="84" fill="#5a6670" font-size="13">|0⟩</text>
+<text x="10" y="150">system</text><text x="10" y="170" fill="#5a6670" font-size="13">ρ</text>
+</g>
+<g stroke="#121212" stroke-width="2" fill="none">
+<line x1="80" y1="72" x2="340" y2="72"/>
+<line x1="80" y1="158" x2="700" y2="158"/>
+</g>
+<rect x="420" y="128" width="110" height="60" fill="#e3ecf0" stroke="#2e6f8e" stroke-width="2"/>
+<rect x="170" y="44" width="130" height="144" fill="#e3ecf0" stroke="#e3120b" stroke-width="2"/>
+<g font-family="Source Serif 4,Georgia,serif" font-size="22" text-anchor="middle" fill="#121212">
+<text x="475" y="166" font-style="italic">U</text>
+<text x="235" y="124" font-style="italic">V</text>
+</g>
+<g font-family="Inter,system-ui,sans-serif" font-size="13" text-anchor="middle" fill="#5a6670">
+<text x="475" y="212">e<tspan font-size="10" dy="-7">−iHτ</tspan></text>
+<text x="235" y="212">e<tspan font-size="10" dy="-7">−i√τ K̃</tspan></text>
+<text x="390" y="62">trace out</text>
+</g>
+<g stroke="#121212" stroke-width="2"><line x1="340" y1="60" x2="340" y2="84"/><line x1="348" y1="62" x2="348" y2="82"/></g>
+<g font-family="Inter,system-ui,sans-serif" font-size="14" fill="#121212"><text x="560" y="150">repeat t/τ times</text></g>
+</svg>
