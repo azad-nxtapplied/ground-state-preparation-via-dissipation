@@ -1,6 +1,6 @@
 # Ground-State Preparation via Dissipation with a Single Ancilla
 
-Study notes and a from-scratch reproduction of the numerics in
+Review of
 
 > Z. Ding, C.-F. Chen, L. Lin, *Single-ancilla ground state preparation via Lindbladians*,
 > Phys. Rev. Research **6**, 033147 (2024), [arXiv:2308.15676](https://arxiv.org/abs/2308.15676).
