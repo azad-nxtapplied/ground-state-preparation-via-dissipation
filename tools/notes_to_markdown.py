@@ -113,8 +113,11 @@ def convert():
             rest = inline(tok)
             if rest:
                 md.append(rest)
+    text = '\n\n'.join(md) + '\n'
+    # GitHub's math renderer breaks \tag into a one-column layout: number equations by hand
+    text = re.sub(r'\s*\\tag\{([^}]*)\}', r' \\qquad (\1)', text)
     with open(OUT, 'w', encoding='utf-8') as fh:
-        fh.write('\n\n'.join(md) + '\n')
+        fh.write(text)
     return nfig
 
 
