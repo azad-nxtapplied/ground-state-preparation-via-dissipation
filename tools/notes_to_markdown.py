@@ -115,6 +115,7 @@ def convert():
                 md.append(rest)
     text = '\n\n'.join(md) + '\n'
     # GitHub's math renderer breaks \tag into a one-column layout: number equations by hand
+    text = re.sub(r'\\operatorname\{([^}]*)\}', r'\\mathrm{\1}', text)
     text = re.sub(r'\s*\\tag\{([^}]*)\}', r' \\qquad (\1)', text)
     with open(OUT, 'w', encoding='utf-8') as fh:
         fh.write(text)

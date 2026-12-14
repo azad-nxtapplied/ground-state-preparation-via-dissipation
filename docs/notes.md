@@ -118,7 +118,7 @@ $`K`$ itself need not be Hermitian, but $`\tilde K`$ always is, so $`V`$ in (11)
 Prepare the ancilla in $`|0\rangle`$, apply $`V`$ from (11), then discard (trace out) the ancilla:
 
 ```math
-\operatorname{Tr}_a\!\Big[V\big(|0\rangle\langle 0|\otimes\rho\big)V^\dagger\Big] = \sum_k M_k\,\rho\, M_k^\dagger . \qquad (14)
+\mathrm{Tr}_a\!\Big[V\big(|0\rangle\langle 0|\otimes\rho\big)V^\dagger\Big] = \sum_k M_k\,\rho\, M_k^\dagger . \qquad (14)
 ```
 
 By (9), the right side of (14) is $`e^{\mathcal{L}_K\tau}[\rho]+O(\tau^2)`$. This is Lemma 7 of the paper; prove it by expanding $`V`$ as in (12) to first order in $`\sqrt{\tau}`$ and taking the partial trace.
@@ -218,7 +218,7 @@ V_s \approx \big(I\otimes e^{-iHS_s}\big)\,\underbrace{\Big(\overrightarrow{\pro
 The outer $`e^{\mp iHS_s}`$ act only on the system and commute with the Hamiltonian part $`e^{-i\tau H}`$ (all are functions of $`H`$), so each one slides past it and cancels with the next repetition of $`V_s`$. Only the first $`e^{iHS_s}`$ (start of the algorithm) and the last $`e^{-iHS_s}`$ (end) remain; for ground-state preparation they can be dropped too, since $`e^{\pm iHS_s}`$ leaves the ground state unchanged:
 
 ```math
-\mathcal{W}(\tau)[\rho] = \operatorname{Tr}_a\!\Big(W(\sqrt{\tau})\big[|0\rangle\langle 0|\otimes\rho\big]W^\dagger(\sqrt{\tau})\Big) \qquad (27)
+\mathcal{W}(\tau)[\rho] = \mathrm{Tr}_a\!\Big(W(\sqrt{\tau})\big[|0\rangle\langle 0|\otimes\rho\big]W^\dagger(\sqrt{\tau})\Big) \qquad (27)
 ```
 
 ```math
