@@ -121,6 +121,13 @@ def run_discrete(H, A, psi0, psi_gs, tau, r, T, p=None):
         p = paper_parameters(H)
     K0, K1 = dissipative_isometry(H, A, p, tau, r)
     UH = expm(-1j * tau * H)
+    return run_channel(UH, K0, K1, H, psi0, psi_gs, tau, r, T, p)
+
+
+def run_channel(UH, K0, K1, H, psi0, psi_gs, tau, r, T, p):
+    """Iterate rho -> K0 (UH rho UH^+) K0^+ + K1 (...) K1^+ for given
+    Hamiltonian-step unitary UH and Kraus operators K0, K1 (exact, or built
+    from a Trotterized circuit)."""
     # the paper starts from exp(+i H S_s) psi0 (the outer phase of Prop. 5)
     phi = expm(1j * p['S_s'] * H) @ psi0
     rho = np.outer(phi, phi.conj())

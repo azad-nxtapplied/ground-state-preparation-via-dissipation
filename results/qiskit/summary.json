@@ -1,0 +1,80 @@
+{
+  "TFIM-4": {
+    "exact": {
+      "final_overlap": 0.995270123918238,
+      "seconds": 0.0
+    },
+    "trotter_16": {
+      "final_overlap": 0.9952720250231131,
+      "seconds": 0.4
+    },
+    "trotter_4": {
+      "final_overlap": 0.9928652122282549,
+      "seconds": 0.3
+    },
+    "trotter_1": {
+      "final_overlap": 0.12675796888493976,
+      "seconds": 0.3
+    },
+    "qubits": 5,
+    "cx_per_step": 2390,
+    "gates_per_step": 7850,
+    "steps": 80,
+    "cx_total": 191200,
+    "tau": 1.0,
+    "r": 1,
+    "T": 80
+  },
+  "TFIM-6": {
+    "exact": {
+      "final_overlap": 0.9941617355933143,
+      "seconds": 0.9
+    },
+    "trotter_16": {
+      "final_overlap": 0.9944982081597266,
+      "seconds": 1.8
+    },
+    "trotter_4": {
+      "final_overlap": 0.9880932946092861,
+      "seconds": 1.9
+    },
+    "trotter_1": {
+      "final_overlap": 0.03800373787682683,
+      "seconds": 1.3
+    },
+    "qubits": 7,
+    "cx_per_step": 14332,
+    "gates_per_step": 44305,
+    "steps": 200,
+    "cx_total": 2866400,
+    "tau": 1.0,
+    "r": 2,
+    "T": 200
+  },
+  "Hubbard-4": {
+    "exact": {
+      "final_overlap": 0.9973882430442504,
+      "seconds": 30.5
+    },
+    "trotter_16": {
+      "final_overlap": 0.9975307354669312,
+      "seconds": 13.3
+    },
+    "trotter_4": {
+      "final_overlap": 0.9965875886255623,
+      "seconds": 11.8
+    },
+    "trotter_1": {
+      "final_overlap": 0.8122580813095829,
+      "seconds": 11.8
+    },
+    "qubits": 9,
+    "cx_per_step": 89024,
+    "gates_per_step": 298767,
+    "steps": 200,
+    "cx_total": 17804800,
+    "tau": 0.5,
+    "r": 2,
+    "T": 100
+  }
+}

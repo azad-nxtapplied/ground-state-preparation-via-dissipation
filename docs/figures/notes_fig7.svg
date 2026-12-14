@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" role="img" aria-label="Frequency axis omega: the filter is 0 below minus S_omega, rises to 1 by minus S_omega plus Delta, stays 1 up to minus Delta, falls to 0 by 0, and is 0 for omega at least 0."><rect width="720" height="250" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" role="img" aria-label="Frequency axis omega: the filter is 0 below minus S_omega, rises to 1 by minus S_omega plus Delta, stays 1 up to minus Delta, falls to 0 by 0, and is 0 for omega at least 0."><rect x="0" y="0" width="720" height="250" fill="#ffffff"/>
 <rect x="205.2" y="40" width="289.0" height="150" style="fill:#2e6f8e;fill-opacity:.12"/>
 <rect x="556.1" y="40" width="123.9" height="150" style="fill:#e3120b;fill-opacity:.12"/>
 <g stroke="#121212" stroke-width="1.5" fill="none">

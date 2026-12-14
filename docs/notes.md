@@ -418,3 +418,31 @@ Figure 12. TFIM-6, $`\tau = 1`$, $`r = 2`$.
 Figure 13. Hubbard-4, $`\tau = 0.5`$, $`r = 2`$.
 
 All three reach $`p_0 > 0.99`$. A large $`\tau`$ works because $`\psi_0`$ is a fixed point of every step; the price is $`t_H \sim 10^3`$–$`10^4`$.
+
+#### 15.4 In Qiskit
+
+Same step (28) as a Qiskit circuit. Only the Hamiltonian simulation changes: every $`e^{-iHt}`$ becomes second-order Trotter with $`n`$ slices. For TFIM, $`H = H_{ZZ} + H_X`$; the terms inside each group commute, so each group is one exact layer of `rzz` or `rx` gates:
+
+```math
+e^{-iHt} \approx \Big(e^{-iH_X\delta/2}\,e^{-iH_{ZZ}\delta}\,e^{-iH_X\delta/2}\Big)^n, \qquad \delta = t/n \qquad (44)
+```
+
+The couplings stay exact, since $`\sigma_l = R_z(\theta_l)\,X\,R_z(\theta_l)^\dagger`$ with $`\theta_l = \arg f(s_l)`$:
+
+```math
+\tilde A_l = \big(R_z(\theta_l)\otimes I\big)\,e^{-ic_l\,X\otimes A}\,\big(R_z(-\theta_l)\otimes I\big), \qquad c_l = \tfrac{\tau_s}{2}\tfrac{\sqrt\tau}{r}\,|w_lf(s_l)| \qquad (45)
+```
+
+$`e^{\mp iH\tau_s}`$ uses $`n = 1`$ ($`\tau_s \approx 0.1`$ is already small); $`e^{-iH\tau}`$ uses $`n = 1, 4, 16`$. The ancilla is `reset` after each step.
+
+![Figure 14](docs/figures/notes_fig14.svg)
+
+Figure 14. TFIM-4, $`\tau = 1`$, $`r = 1`$. 16 and 4 slices lie on the exact curve; 1 slice stalls near $`p_0 \approx 0.13`$.
+
+| model | qubits | exact | $`n=16`$ | $`n=4`$ | $`n=1`$ | CNOT / step ($`n=4`$) |
+|---|---|---|---|---|---|---|
+| TFIM-4 | 5 | 0.995 | 0.995 | 0.993 | 0.127 | 2,390 |
+| TFIM-6 | 7 | 0.994 | 0.994 | 0.988 | 0.038 | 14,332 |
+| Hubbard-4 | 9 | 0.997 | 0.998 | 0.997 | 0.812 | 89,024 |
+
+One slice fails: the Trotter step $`e^{-iH\tau}`$ no longer keeps $`\psi_0`$ fixed, so every step kicks the state out and $`p_0`$ settles low. Four slices are enough. The cost is depth: thousands of CNOTs per step.

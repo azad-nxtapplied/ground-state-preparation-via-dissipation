@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="270" viewBox="0 0 720 270" role="img" aria-label="The TFIM-4 filter. Left: wide view; the filter is near 0 at minus S_omega, rises to about 1, and stays near 1 up to about minus Delta. Right: zoom near zero showing the drop from 1 to 0 between minus Delta and 0."><rect width="720" height="270" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="270" viewBox="0 0 720 270" role="img" aria-label="The TFIM-4 filter. Left: wide view; the filter is near 0 at minus S_omega, rises to about 1, and stays near 1 up to about minus Delta. Right: zoom near zero showing the drop from 1 to 0 between minus Delta and 0."><rect x="0" y="0" width="720" height="270" fill="#ffffff"/>
 <rect x="113.8" y="50" width="279.7" height="170" style="fill:#2e6f8e;fill-opacity:.12"/>
 <rect x="397.8" y="50" width="42.2" height="170" style="fill:#e3120b;fill-opacity:.12"/>
 <line x1="109.6" y1="50" x2="109.6" y2="220" stroke="#121212" stroke-width="1" stroke-dasharray="3 4"/>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330" role="img" aria-label="TFIM-6 overlap with the ground state rising to about 1" font-family="Inter,system-ui,sans-serif" fill="#121212"><rect width="820" height="330" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330" role="img" aria-label="TFIM-6 overlap with the ground state rising to about 1" font-family="Inter,system-ui,sans-serif" fill="#121212"><rect x="0" y="0" width="820" height="330" fill="#ffffff"/>
 <rect x="75" y="45" width="310" height="220" fill="none" stroke="#121212" stroke-width="1"/>
 <line x1="75.0" y1="265" x2="75.0" y2="270" stroke="#121212"/>
 <line x1="75.0" y1="45" x2="75.0" y2="265" style="stroke:#dde3e8" stroke-width=".6"/>

@@ -52,6 +52,14 @@ def _fermion_ops(n_modes):
 def hubbard(L=4, J=1.0, U=4.0):
     """Half-filled spinful Hubbard chain restricted to N_up = N_dn = L/2.
     Modes are ordered (1 up, ..., L up, 1 dn, ..., L dn)."""
+    H, A, H0, keep = hubbard_full(L, J, U)
+    P = lambda M: M[np.ix_(keep, keep)]
+    return P(H), P(A), P(H0)
+
+
+def hubbard_full(L=4, J=1.0, U=4.0):
+    """Same as hubbard() on the full 2**(2L) Fock space (one qubit per mode),
+    plus the indices `keep` of the half-filled sector."""
     n = 2 * L
     c = _fermion_ops(n)
     cd = [op.T for op in c]
@@ -69,8 +77,7 @@ def hubbard(L=4, J=1.0, U=4.0):
     # basis states of the half-filled sector
     occ = np.array([[(k >> (n - 1 - m)) & 1 for m in range(n)] for k in range(2**n)])
     keep = np.where((occ[:, :L].sum(1) == L // 2) & (occ[:, L:].sum(1) == L // 2))[0]
-    P = lambda M: M[np.ix_(keep, keep)]
-    return P(H), P(A), P(H0)
+    return H, A, H0, keep
 
 
 def hubbard_initial_state(H, H0):

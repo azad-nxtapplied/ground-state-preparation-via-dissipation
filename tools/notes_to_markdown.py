@@ -40,6 +40,7 @@ def inline(text, in_table=False):
         else:
             p = re.sub(r'<strong>(.*?)</strong>', r'**\1**', p)
             p = re.sub(r'<em>(.*?)</em>', r'*\1*', p)
+            p = re.sub(r'<code>(.*?)</code>', r'`\1`', p)
             p = re.sub(r'<(?!/?sub>)[^>]+>', '', p)
             out.append(html.unescape(p))
     return ''.join(out).strip()
@@ -48,10 +49,10 @@ def inline(text, in_table=False):
 def svg_standalone(svg):
     for k, v in COLORS.items():
         svg = svg.replace(k, v)
-    vb = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
-    w, h = vb.group(1), vb.group(2)
+    vb = re.search(r'viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"', svg)
+    x, y, w, h = vb.groups()
     svg = svg.replace('<svg ', f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" ', 1)
-    svg = svg.replace('>', f'><rect width="{w}" height="{h}" fill="#ffffff"/>', 1)
+    svg = svg.replace('>', f'><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#ffffff"/>', 1)
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + svg
 
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="250" viewBox="0 0 1104 250" role="img" aria-label="Combined circuit for one step: alternating A-tilde couplings on ancilla and system with short Hamiltonian evolutions e to the plus or minus i H tau_s on the system, then measure and reset the ancilla, then e to the minus i tau H on the system."><rect width="1104" height="250" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="250" viewBox="0 0 1104 250" role="img" aria-label="Combined circuit for one step: alternating A-tilde couplings on ancilla and system with short Hamiltonian evolutions e to the plus or minus i H tau_s on the system, then measure and reset the ancilla, then e to the minus i tau H on the system."><rect x="0" y="0" width="1104" height="250" fill="#ffffff"/>
 <g font-family="Inter,system-ui,sans-serif" font-size="18" fill="#121212">
 <text x="6" y="54">ancilla</text><text x="6" y="74" fill="#5a6670" font-size="13">|0⟩</text>
 <text x="6" y="144">system</text><text x="6" y="164" fill="#5a6670" font-size="13">ρ</text>
