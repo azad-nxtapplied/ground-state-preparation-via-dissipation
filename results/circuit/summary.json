@@ -1,0 +1,50 @@
+{
+  "TFIM-4": {
+    "mode": "blocks",
+    "shots": 100,
+    "trotter_tau": 4,
+    "trotter_s": 1,
+    "final_overlap": 0.9961936237210444,
+    "ops_per_step": 2098,
+    "seconds": 0.2,
+    "tau": 1.0,
+    "r": 1,
+    "T": 80
+  },
+  "TFIM-4 (gate level)": {
+    "mode": "gates",
+    "shots": 100,
+    "trotter_tau": 4,
+    "trotter_s": 1,
+    "final_overlap": 0.9961936237210455,
+    "ops_per_step": 2098,
+    "seconds": 5.2,
+    "tau": 1.0,
+    "r": 1,
+    "T": 80
+  },
+  "TFIM-6": {
+    "mode": "blocks",
+    "shots": 100,
+    "trotter_tau": 4,
+    "trotter_s": 1,
+    "final_overlap": 0.9917935360963894,
+    "ops_per_step": 11800,
+    "seconds": 1.0,
+    "tau": 1.0,
+    "r": 2,
+    "T": 200
+  },
+  "Hubbard-4": {
+    "mode": "blocks",
+    "shots": 100,
+    "trotter_tau": 4,
+    "trotter_s": 1,
+    "final_overlap": 0.9983081975717423,
+    "ops_per_step": 76316,
+    "seconds": 365.2,
+    "tau": 0.5,
+    "r": 2,
+    "T": 100
+  }
+}

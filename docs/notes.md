@@ -446,3 +446,25 @@ Figure 14. TFIM-4, $`\tau = 1`$, $`r = 1`$. 16 and 4 slices lie on the exact cur
 | Hubbard-4 | 9 | 0.997 | 0.998 | 0.997 | 0.812 | 89,024 |
 
 One slice fails: the Trotter step $`e^{-iH\tau}`$ no longer keeps $`\psi_0`$ fixed, so every step kicks the state out and $`p_0`$ settles low. Four slices are enough. The cost is depth: thousands of CNOTs per step.
+
+#### 15.5 The whole algorithm as one circuit
+
+Now everything runs as a circuit, shot by shot, like on hardware:
+
+- prepare the initial state (zero overlap with $`\psi_0`$) with a state-preparation circuit;
+- each step: $`e^{-iH\tau}`$ (Trotter, $`n=4`$), $`W`$ (couplings and $`e^{\mp iH\tau_s}`$, $`n=1`$), mid-circuit `measure` of the ancilla, `reset`;
+- repeat $`T/\tau`$ times; 100 shots, as in the paper.
+
+The measurement outcomes are thrown away; $`p_0`$ is the average over shots.
+
+![Figure 15](docs/figures/notes_fig15.svg)
+
+Figure 15. TFIM-4. Red: the circuit, 100 shots. It follows the exact average (blue) up to shot noise.
+
+| model | exact | Trotter, exact average | circuit, 100 shots | ancilla $`=1`$ per step |
+|---|---|---|---|---|
+| TFIM-4 | 0.995 | 0.993 | 0.996 | 0.023 |
+| TFIM-6 | 0.994 | 0.988 | 0.992 | 0.017 |
+| Hubbard-4 | 0.997 | 0.997 | 0.998 | 0.011 |
+
+The ancilla reads 1 (a jump happened) in only 1–2% of steps, yet that is enough to reach $`p_0 \approx 1`$. TFIM-4 runs gate by gate; for TFIM-6 and Hubbard-4 each step's gates are first compiled into one block to save memory (TFIM-4 gives identical results both ways).
