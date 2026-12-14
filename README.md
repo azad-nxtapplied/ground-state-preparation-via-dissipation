@@ -1,4 +1,4 @@
-# Single-ancilla ground-state preparation via Lindblad dynamics
+# Ground-State Preparation via Dissipation with a Single Ancilla
 
 Study notes and a from-scratch reproduction of the numerics in
 
