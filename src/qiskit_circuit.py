@@ -3,9 +3,9 @@
 One step (notes Eq. 28):  e^{-iH tau} on the system, then W(sqrt(tau)/r)^r on
 ancilla + system, then reset of the ancilla.
 
-Hamiltonian simulation: every e^{-iHt} block is a PauliEvolutionGate,
-synthesized either exactly (a dense unitary, `trotter=None`) or with
-second-order Suzuki-Trotter, `SuzukiTrotter(order=2, reps=n)`.
+Hamiltonian simulation: every e^{-iHt} block is a PauliEvolutionGate with
+second-order Suzuki-Trotter, `SuzukiTrotter(order=2, reps=n)`, so the whole
+circuit is made of ordinary gates and runs on any gate-based backend.
 The coupling gates  A~_l = exp(-i c_l sigma_l (x) A)  are exact: sigma_l =
 Rz(th) X Rz(th)^+, and X (x) A is a sum of commuting Pauli strings.
 
@@ -15,11 +15,10 @@ system) Kronecker matrices.
 """
 import numpy as np
 from qiskit import QuantumCircuit, transpile
-from qiskit.circuit.library import PauliEvolutionGate, UnitaryGate
+from qiskit.circuit.library import PauliEvolutionGate
 from qiskit.quantum_info import SparsePauliOp
 from qiskit.synthesis import SuzukiTrotter
 from qiskit_aer import AerSimulator
-from scipy.linalg import expm
 
 from lindblad import filter_time
 
@@ -57,10 +56,7 @@ def hubbard_pauli(L=4, J=1.0, U=4.0):
 
 # ---------------------------------------------------------------- circuits
 def evolution(H, t, trotter):
-    """Gate for e^{-iHt}: exact dense unitary if trotter is None, else
-    second-order Suzuki-Trotter with `trotter` slices."""
-    if trotter is None:
-        return UnitaryGate(expm(-1j * t * H.to_matrix()), check_input=False)
+    """Gate for e^{-iHt}: second-order Suzuki-Trotter with `trotter` slices."""
     return PauliEvolutionGate(H, time=t, synthesis=SuzukiTrotter(order=2, reps=trotter))
 
 
@@ -106,26 +102,17 @@ def step_circuit(H, A, p, tau, r, trotter_tau, trotter_s):
     return qc
 
 
-# ---------------------------------------------------------------- unitaries
+# ---------------------------------------------------------------- simulation helper
 _SIM = AerSimulator(method='unitary')
 
 
-def circuit_unitary(qc):
+def fused_unitary(qc):
+    """Unitary of a gate sequence, computed by Aer. Used only to speed up
+    simulation of long runs (like Aer's own gate fusion); the circuit that
+    runs on hardware is always the gate-level one."""
     tq = transpile(qc, _SIM, optimization_level=0)
     tq.save_unitary()
     return np.asarray(_SIM.run(tq).result().get_unitary())
-
-
-def step_kraus(H, A, p, tau, r, trotter_tau, trotter_s):
-    """Unitary of the Hamiltonian step and Kraus operators K0 = <0|W|0>,
-    K1 = <1|W|0> of the (Trotterized) circuit."""
-    n = H.num_qubits
-    N = 2 ** n
-    qh = QuantumCircuit(n)
-    qh.append(evolution(H, tau, trotter_tau), list(range(n)))
-    UH = circuit_unitary(qh)
-    W = circuit_unitary(w_circuit(H, A, p, tau, r, trotter_s))
-    return UH, W[:N, :N], W[N:, :N]
 
 
 def gate_counts(H, A, p, tau, r, trotter_tau, trotter_s):

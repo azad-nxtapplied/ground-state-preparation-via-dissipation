@@ -1,0 +1,23 @@
+{
+  "TFIM-4": {
+    "qubits": 5,
+    "cx_per_step_line_coupling": 2410,
+    "steps": 80,
+    "mid_circuit_measure": 6,
+    "resets": 2
+  },
+  "TFIM-6": {
+    "qubits": 7,
+    "cx_per_step_line_coupling": 14411,
+    "steps": 200,
+    "mid_circuit_measure": 8,
+    "resets": 2
+  },
+  "Hubbard-4": {
+    "qubits": 9,
+    "cx_per_step_line_coupling": 149515,
+    "steps": 200,
+    "mid_circuit_measure": 10,
+    "resets": 2
+  }
+}
