@@ -292,7 +292,7 @@ $`\Delta`$ is the smallest drop into $`\psi_0`$. $`S_\omega`$ is the width of th
 
 A drop $`\psi_j\to\psi_0`$ has $`\omega = \lambda_0-\lambda_j`$, so every drop into $`\psi_0`$ has $`-S_\omega+\Delta \le \omega \le -\Delta`$. This splits the $`\omega`$ axis into four ranges:
 
-| | | |
+|  |  |  |
 |---|---|---|
 | $`\omega \ge 0`$ | upward jumps (or no change) | mute |
 | $`-\Delta < \omega < 0`$ | small drops between excited states only | edge |
@@ -384,3 +384,37 @@ a = 2.5\|H\|,\quad \delta_a = 0.5\|H\|,\quad b = \delta_b = \Delta,\quad S_s = 5
 ![Figure 10](docs/figures/notes_fig10.svg)
 
 Figure 10. $`-S_\omega = -(a+2\delta_a)`$: beyond it $`\hat f \approx 0`$. Dots: $`\hat f(-S_\omega) = 0.002`$, $`\hat f(-\Delta) = 0.50`$, $`\hat f(0) = 0.08`$.
+
+#### 15.2 Running it
+
+The paper's code fixes the filter (42) with the exact values from diagonalising (39), $`\|H\| = 5.43`$ and $`\Delta = 1.028`$; we do the same. Then repeat one step (28) with $`\tau = 1`$, $`r = 1`$, starting from a random state with $`p_0 = 0`$, and track
+
+```math
+p_0 = \langle\psi_0|\rho_m|\psi_0\rangle, \qquad t = m\tau, \qquad t_H = m\,(\tau + 2rS_s) \qquad (43)
+```
+
+$`t`$ is the Lindblad time; $`t_H`$ is the total Hamiltonian simulation time: $`\tau`$ for $`e^{-iH\tau}`$ plus $`2rS_s`$ for the $`e^{\mp iH\tau_s}`$ inside $`W`$ in (26).
+
+![Figure 11](docs/figures/notes_fig11.svg)
+
+Figure 11. TFIM-4, $`\tau = 1`$, $`r = 1`$. $`p_0`$ reaches 0.995 at $`t = 80`$, after $`t_H \approx 858`$.
+
+#### 15.3 TFIM-6 and Hubbard-4
+
+Same run on the paper's other two models.
+
+| model | $`A`$ | $`\tau`$ | $`r`$ | final $`p_0`$ | $`t_H`$ |
+|---|---|---|---|---|---|
+| TFIM-4 | $`Z_1`$ | 1 | 1 | 0.995 | 858 |
+| TFIM-6 | $`Z_1`$ | 1 | 2 | 0.994 | 5166 |
+| Hubbard-4 ($`U = 4`$) | $`\sum_\sigma c^\dagger_{1\sigma}c_{2\sigma} + \text{h.c.}`$ | 0.5 | 2 | 0.997 | 7504 |
+
+![Figure 12](docs/figures/notes_fig12.svg)
+
+Figure 12. TFIM-6, $`\tau = 1`$, $`r = 2`$.
+
+![Figure 13](docs/figures/notes_fig13.svg)
+
+Figure 13. Hubbard-4, $`\tau = 0.5`$, $`r = 2`$.
+
+All three reach $`p_0 > 0.99`$. A large $`\tau`$ works because $`\psi_0`$ is a fixed point of every step; the price is $`t_H \sim 10^3`$–$`10^4`$.

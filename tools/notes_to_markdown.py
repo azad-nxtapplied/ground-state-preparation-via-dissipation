@@ -95,7 +95,11 @@ def convert():
             rows = re.findall(r'<tr>(.*?)</tr>', tok, re.S)
             cells = [[inline(c, in_table=True) for c in re.findall(r'<t[dh]>(.*?)</t[dh]>', r, re.S)] for r in rows]
             n = max(len(c) for c in cells)
-            md.append('\n'.join(['|' + ' |' * n, '|' + '---|' * n] + ['| ' + ' | '.join(c) + ' |' for c in cells]))
+            if '<th>' in rows[0]:   # real header row
+                head, body = cells[0], cells[1:]
+            else:
+                head, body = [''] * n, cells
+            md.append('\n'.join(['| ' + ' | '.join(head) + ' |', '|' + '---|' * n] + ['| ' + ' | '.join(c) + ' |' for c in body]))
         elif tok.startswith('<ul>') or tok.startswith('<ol'):
             mark = '1.' if tok.startswith('<ol') else '-'
             md.append('\n'.join(f'{mark} {inline(li)}' for li in re.findall(r'<li>(.*?)</li>', tok, re.S)))
