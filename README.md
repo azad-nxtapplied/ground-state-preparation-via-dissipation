@@ -1,77 +1,12 @@
 # Ground-State Preparation via Dissipation with a Single Ancilla
 
-Review of
-
-> Z. Ding, C.-F. Chen, L. Lin, *Single-ancilla ground state preparation via Lindbladians*,
-> Phys. Rev. Research **6**, 033147 (2024), [arXiv:2308.15676](https://arxiv.org/abs/2308.15676).
-> Reference code: [lin-lin/oneancillaground](https://github.com/lin-lin/oneancillaground).
-
-Only the **discrete-time** algorithm (paper Appendix C) is reproduced here, for the three models of
-Section V. The plots show the overlap with the ground state, $`p_0 = \langle\psi_0|\rho|\psi_0\rangle`$,
-against Lindblad simulation time and against total Hamiltonian simulation time.
-
-## Contents
-
-| path | what |
-|---|---|
-| `src/lindblad.py` | filter (paper Eqs. 21–22), parameters, the circuit $`W(\sqrt\tau/r)^r`$, discrete-time dynamics |
-| `src/models.py` | TFIM and half-filled Hubbard Hamiltonians, coupling operators, initial states |
-| `src/run_all.py` | runs all three models, writes `results/` |
-| `src/svgplot.py` | dependency-free SVG plotting |
-| `results/` | `*.csv` time series, `*_overlap.svg` plots, `summary.json` |
-| `docs/notes.html` | the study notes as a standalone web page (open in a browser) |
-| `docs/notes.md`, `docs/figures/` | the same notes in markdown (reproduced below) |
-| `tools/notes_to_markdown.py` | converts `docs/notes.html` to `docs/notes.md` |
-
-## Run
-
-Needs only `numpy` and `scipy`. All three models run in about a second.
-
-```bash
-python src/run_all.py
-```
-
-## Method
-
-One step of the discrete-time dynamics (paper Eq. C4):
-
-```math
-\rho_{m+1} = e^{-iH\tau}\Big(K_0\,\rho_m K_0^\dagger + K_1\,\rho_m K_1^\dagger\Big)e^{iH\tau}\ \text{(order as in the paper's code: }e^{-iH\tau}\text{ first, then the dissipative step)},
-```
-
-where $`K_0 = \langle 0|U|0\rangle`$ and $`K_1 = \langle 1|U|0\rangle`$ are the blocks of
-$`U = \big(W(\sqrt\tau/r)\big)^r`$ acting on ancilla $`\otimes`$ system. $`W`$ is the second-order
-Trotter product of the paper (Proposition 5): coupling gates
-$`e^{-i\frac{\tau_s}{2}\frac{\sqrt\tau}{r}|f(s_l)|\,\sigma_l\otimes A}`$ on the grid
-$`s_l = -S_s + l\tau_s`$, separated by $`e^{\mp iH\tau_s}`$, swept forward and then backward, with
-trapezoid end-point weights.
-
-Parameters follow the paper's Section V and its code:
-
-```math
-a = 2.5\|H\|,\quad \delta_a = 0.5\|H\|,\quad b = \delta_b = \Delta,\quad S_s = 5/\delta_b,\quad M_s = \Big\lfloor \frac{S_s}{2\pi/(4a)}\Big\rfloor .
-```
-
-As in the paper's code, $`\|H\|`$ and $`\Delta`$ are taken from exact diagonalization. Each step adds
-$`\tau + 2rS_s`$ to the total Hamiltonian simulation time.
-
-**Difference from the paper's code.** The paper samples the ancilla measurement and averages 100
-trajectories. Here the channel is applied to the density matrix exactly, which is the average over
-infinitely many trajectories, so the curves are smooth.
-
-| model | $`H`$ | $`A`$ | $`\tau`$ | $`r`$ | $`T`$ | initial state |
-|---|---|---|---|---|---|---|
-| TFIM-4 | $`-\sum Z_iZ_{i+1} - 1.2\sum X_i`$, 4 sites | $`Z_1`$ | 1 | 1 | 80 | random, ground-state component removed |
-| TFIM-6 | same, 6 sites | $`Z_1`$ | 1 | 2 | 200 | random, ground-state component removed |
-| Hubbard-4 | $`J=1,\ U=4`$, 4 sites, half filling | $`\sum_\sigma (c^\dagger_{1\sigma}c_{2\sigma} + \text{h.c.})`$ | 0.5 | 2 | 100 | $`U=0`$ ground state, ground-state component removed |
+Review of Z. Ding, C.-F. Chen, L. Lin, *Single-ancilla ground state preparation via Lindbladians*,
+Phys. Rev. Research **6**, 033147 (2024), [arXiv:2308.15676](https://arxiv.org/abs/2308.15676).
 
 ## Results
 
-| model | dim | $`E_0`$ | gap $`\Delta`$ | $`\|H\|`$ | $`S_s`$ | $`M_s`$ | final $`p_0`$ | total H-time |
-|---|---|---|---|---|---|---|---|---|
-| TFIM-4 | 16 | -5.4315 | 1.0280 | 5.4315 | 4.864 | 42 | 0.9953 | 858 |
-| TFIM-6 | 64 | -8.2693 | 0.8055 | 8.2693 | 6.207 | 81 | 0.9942 | 5166 |
-| Hubbard-4 | 36 | -1.9531 | 0.5402 | 9.9531 | 9.255 | 146 | 0.9974 | 7504 |
+Overlap with the ground state, $`p_0 = \langle\psi_0|\rho|\psi_0\rangle`$, for the discrete-time
+algorithm on the paper's three models, starting from a state with $`p_0 = 0`$.
 
 ![TFIM-4](results/tfim-4_overlap.svg)
 
@@ -79,18 +14,21 @@ infinitely many trajectories, so the curves are smooth.
 
 ![Hubbard-4](results/hubbard-4_overlap.svg)
 
-**Checks.**
-- The gaps match the values printed in the paper's notebooks: 1.0279826 (TFIM-4), 0.8054850 (TFIM-6), 0.5402466 (Hubbard-4).
-- The closed form $`f(s)`$ matches a numerical inverse Fourier transform of $`\hat f(\omega)`$ to $`10^{-16}`$.
-- $`K_0^\dagger K_0 + K_1^\dagger K_1 = \mathbb 1`$ to $`10^{-12}`$.
-- The overlap curves agree with the discrete-time curves in the paper's Figs. 4–6, up to the 100-trajectory noise in those figures. For example, TFIM-4 gives $`p_0 = 0.59, 0.80, 0.90`$ at $`t = 10, 20, 30`$.
+| model | $`\tau`$ | $`r`$ | final $`p_0`$ | total H-time |
+|---|---|---|---|---|
+| TFIM-4 | 1 | 1 | 0.995 | 858 |
+| TFIM-6 | 1 | 2 | 0.994 | 5166 |
+| Hubbard-4 | 0.5 | 2 | 0.997 | 7504 |
+
+All three models reach $`p_0 > 0.99`$ with one ancilla and one coupling operator $`A`$. The left
+panels show that a large step $`\tau`$ (1 or 0.5) works: the ground state is an exact fixed point
+of every step, so a large step only changes the speed of convergence, not where it ends. The right
+panels show the cost: each step uses $`\tau + 2rS_s`$ of Hamiltonian simulation, so preparing the
+ground state takes about $`10^3`$ to $`10^4`$ units of total Hamiltonian time.
+
+Code: `src/` (`python src/run_all.py`, needs numpy and scipy). Data: `results/`.
 
 ---
-
-## Study notes
-
-The notes below derive the algorithm step by step. They are also available as a standalone page in
-[`docs/notes.html`](docs/notes.html). Equation numbers refer to these notes, not to the paper.
 
 ### 1. The Lindblad master equation
 
