@@ -49,6 +49,50 @@ CNOT counts are for qubits on a line.
 
 Code: `src/`. `python src/run_all.py` (numpy, scipy) for the exact curves; `python src/run_circuit.py` and `python src/plot_circuit.py` (qiskit, qiskit-aer) for the circuit. Data: `results/`.
 
+### With gate noise
+
+The same gate-level circuit with a random Pauli error of probability $`p`$ after every gate
+($`X`$, $`Y`$, $`Z`$ after a one-qubit gate, one of the 15 two-qubit Paulis after a CNOT) and an
+$`X`$ on the ancilla after a faulty reset (`src/noise_sim.py`, quantum trajectories). The step is
+compiled to CNOTs and one-qubit gates; black is the noiseless circuit.
+
+![Overlap with gate noise](results/noise/overlap_with_noise.png)
+
+Overlap the run settles at:
+
+| gate error $`p`$ | TFIM-4 | TFIM-6 | Hubbard-4 |
+|---|---|---|---|
+| 0 | 0.9966 | 0.992 | 0.9966 |
+| $`10^{-7}`$ | 0.995 | 0.948 | 0.07, still falling |
+| $`10^{-6}`$ | 0.953 | 0.72 | 0.02 |
+| $`10^{-5}`$ | 0.70 | 0.18 | 0.005 |
+| $`10^{-4}`$ | 0.20 | | |
+| $`10^{-3}`$ | 0.07 | | |
+
+- **TFIM-4 and TFIM-6** settle on a plateau: an error knocks the state out of $`\psi_0`$ and the
+  following steps cool it back. TFIM-6 is about ten times more sensitive than TFIM-4, with about
+  26,000 gates per step against 4,400 and slower cooling.
+- **Hubbard-4** has no plateau. $`H`$ and $`A`$ conserve $`N_\uparrow`$ and $`N_\downarrow`$, so
+  an error that changes them is never cooled back. The dashed lines show the weight left in the
+  half-filled sector: it only decreases, towards the sector's share of all states (36 of 256).
+
+Around the bound $`p_c`$ of the first-order noise analysis ($`1.1\times10^{-8}`$ for TFIM-4 with
+target $`p_0 \ge 0.995`$, $`1.2\times10^{-9}`$ for TFIM-6 with target $`p_0 \ge 0.99`$):
+
+![Overlap near the threshold](results/noise/overlap_near_threshold.png)
+
+Below $`p_c`$ both TFIM runs settle above their target. The plateau meets the target at
+$`3.5\,p_c`$ for TFIM-4 and $`4.4\,p_c`$ for TFIM-6, so the bound holds and is pessimistic by
+that factor. These curves are the exact first-order response to the noise (`src/noise_pert.py`),
+since sampling cannot resolve a change of $`10^{-3}`$; they agree with the sampled runs at
+$`10^{-6}`$ (TFIM-4: 0.955 against 0.953) and $`10^{-7}`$ (TFIM-6: 0.951 against 0.948).
+For Hubbard-4 the overlap keeps falling even at $`10^{-9}`$, so a bound exists only for a run of
+fixed length. The $`10^{-10}`$ curve is the $`10^{-9}`$ run scaled by ten, not a run.
+
+Runs: `python src/noise_sim.py MODEL STEPS TRAJECTORIES OUT.json p1 p2 ...`,
+`python src/noise_pert.py MODEL STEPS OUT.json`, `python src/plot_noise.py` (matplotlib).
+Data: `results/noise/`.
+
 ---
 
 ### 1. The Lindblad master equation
