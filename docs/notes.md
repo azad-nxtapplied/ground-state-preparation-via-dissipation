@@ -387,13 +387,13 @@ Figure 10. $`-S_\omega = -(a+2\delta_a)`$: beyond it $`\hat f \approx 0`$. Dots:
 
 #### 15.2 Running it
 
-The paper's code fixes the filter (42) with the exact values from diagonalising (39), $`\|H\| = 5.43`$ and $`\Delta = 1.028`$; we do the same. Then repeat one step (28) with $`\tau = 1`$, $`r = 1`$, starting from a random state with $`p_0 = 0`$, and track
+The paper's code fixes the filter (42) with the exact values from diagonalising (39), $`\|H\| = 5.43`$ and $`\Delta = 1.028`$; we do the same. With the estimates (40) the grid would have $`M_s = 155`$ instead of 42, so the costs below assume that $`\|H\|`$ and $`\Delta`$ are known. Then repeat one step (28) with $`\tau = 1`$, $`r = 1`$, starting from a random state with $`p_0 = 0`$, and track
 
 ```math
 p_0 = \langle\psi_0|\rho_m|\psi_0\rangle, \qquad t = m\tau, \qquad t_H = m\,(\tau + 2rS_s) \qquad (43)
 ```
 
-$`t`$ is the Lindblad time; $`t_H`$ is the total Hamiltonian simulation time: $`\tau`$ for $`e^{-iH\tau}`$ plus $`2rS_s`$ for the $`e^{\mp iH\tau_s}`$ inside $`W`$ in (26).
+$`t`$ is the Lindblad time; $`t_H`$ is the total Hamiltonian simulation time: $`\tau`$ for $`e^{-iH\tau}`$ plus $`2rS_s`$ for the $`e^{\mp iH\tau_s}`$ inside $`W`$ in (26). This counts one sweep of $`W`$, the convention of `run_discrete`. The circuit runs both sweeps of (26), $`2(2M_s+1)`$ blocks of length $`\tau_s`$, so inside $`W`$ it simulates $`H`$ for about $`4rS_s`$ per step (19.7 for TFIM-4, against the $`2S_s = 9.7`$ counted here). The circuit's own total is therefore about twice the $`W`$ part of $`t_H`$.
 
 ![Figure 11](docs/figures/notes_fig11.svg)
 
@@ -417,7 +417,7 @@ Figure 12. TFIM-6, $`\tau = 1`$, $`r = 2`$.
 
 Figure 13. Hubbard-4, $`\tau = 0.5`$, $`r = 2`$.
 
-All three reach $`p_0 > 0.99`$. A large $`\tau`$ works because $`\psi_0`$ is a fixed point of every step; the price is $`t_H \sim 10^3`$–$`10^4`$.
+All three reach $`p_0 > 0.99`$. A large $`\tau`$ works because $`\psi_0`$ is a fixed point of every step, up to a small leak: the filter (41) is not exactly zero for $`\omega \ge 0`$, and $`K`$ is discretised and Trotterised. For TFIM-4 one step applied to the exact $`\psi_0`$ loses $`8\times10^{-5}`$ of the overlap, and the exact step (28) settles at $`p_0 = 0.9989`$, not 1. The price is $`t_H \sim 10^3`$–$`10^4`$.
 
 #### 15.4 The algorithm as a quantum circuit
 

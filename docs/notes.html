@@ -466,9 +466,9 @@ $$a = 2.5\|H\|,\quad \delta_a = 0.5\|H\|,\quad b = \delta_b = \Delta,\quad S_s =
 <figcaption>$-S_\omega = -(a+2\delta_a)$: beyond it $\hat f \approx 0$. Dots: $\hat f(-S_\omega) = 0.002$, $\hat f(-\Delta) = 0.50$, $\hat f(0) = 0.08$.</figcaption>
 </figure>
 <h3 id="ex-run">15.2 Running it</h3>
-<p>The paper's code fixes the filter (42) with the exact values from diagonalising (39), $\|H\| = 5.43$ and $\Delta = 1.028$; we do the same. Then repeat one step (28) with $\tau = 1$, $r = 1$, starting from a random state with $p_0 = 0$, and track</p>
+<p>The paper's code fixes the filter (42) with the exact values from diagonalising (39), $\|H\| = 5.43$ and $\Delta = 1.028$; we do the same. With the estimates (40) the grid would have $M_s = 155$ instead of 42, so the costs below assume that $\|H\|$ and $\Delta$ are known. Then repeat one step (28) with $\tau = 1$, $r = 1$, starting from a random state with $p_0 = 0$, and track</p>
 $$p_0 = \langle\psi_0|\rho_m|\psi_0\rangle, \qquad t = m\tau, \qquad t_H = m\,(\tau + 2rS_s) \tag{43}$$
-<p>$t$ is the Lindblad time; $t_H$ is the total Hamiltonian simulation time: $\tau$ for $e^{-iH\tau}$ plus $2rS_s$ for the $e^{\mp iH\tau_s}$ inside $W$ in (26).</p>
+<p>$t$ is the Lindblad time; $t_H$ is the total Hamiltonian simulation time: $\tau$ for $e^{-iH\tau}$ plus $2rS_s$ for the $e^{\mp iH\tau_s}$ inside $W$ in (26). This counts one sweep of $W$, the convention of <code>run_discrete</code>. The circuit runs both sweeps of (26), $2(2M_s+1)$ blocks of length $\tau_s$, so inside $W$ it simulates $H$ for about $4rS_s$ per step (19.7 for TFIM-4, against the $2S_s = 9.7$ counted here). The circuit's own total is therefore about twice the $W$ part of $t_H$.</p>
 <figure>
 <svg viewBox="0 0 820 330" role="img" aria-label="TFIM-4 overlap with the ground state rising from 0 to about 1, against Lindblad time up to 80 and against total Hamiltonian simulation time on a log scale" font-family="Inter,system-ui,sans-serif" fill="currentColor">
 <rect x="75" y="45" width="310" height="220" fill="none" stroke="currentColor" stroke-width="1"/>
@@ -954,7 +954,7 @@ $$p_0 = \langle\psi_0|\rho_m|\psi_0\rangle, \qquad t = m\tau, \qquad t_H = m\,(\
 </svg>
 <figcaption>Hubbard-4, $\tau = 0.5$, $r = 2$.</figcaption>
 </figure>
-<p>All three reach $p_0 > 0.99$. A large $\tau$ works because $\psi_0$ is a fixed point of every step; the price is $t_H \sim 10^3$–$10^4$.</p>
+<p>All three reach $p_0 > 0.99$. A large $\tau$ works because $\psi_0$ is a fixed point of every step, up to a small leak: the filter (41) is not exactly zero for $\omega \ge 0$, and $K$ is discretised and Trotterised. For TFIM-4 one step applied to the exact $\psi_0$ loses $8\times10^{-5}$ of the overlap, and the exact step (28) settles at $p_0 = 0.9989$, not 1. The price is $t_H \sim 10^3$–$10^4$.</p>
 <h3 id="ex-circuit">15.4 The algorithm as a quantum circuit</h3>
 <p>Now the whole algorithm is one Qiskit circuit: only gates, mid-circuit measurement and reset, so it runs on hardware as is. $e^{-iHt}$ becomes second-order Trotter with $n$ slices. For TFIM, $H = H_{ZZ} + H_X$; inside each group the terms commute, so each group is one exact layer of <code>rzz</code> or <code>rx</code> gates:</p>
 $$e^{-iHt} \approx \Big(e^{-iH_X\delta/2}\,e^{-iH_{ZZ}\delta}\,e^{-iH_X\delta/2}\Big)^n, \qquad \delta = t/n \tag{44}$$
